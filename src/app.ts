@@ -16,7 +16,7 @@ app.use(morgan('dev'));
 
 // Health check — before the gateway pipeline so it never proxies this
 app.get('/health', (_, res) => {
-  res.status(200).json({ status: 'UP' });
+  res.status(200).json({ status: 'Gateway is UP' });
 });
 
 // Gateway pipeline — ORDER MATTERS
@@ -24,7 +24,7 @@ app.get('/health', (_, res) => {
 app.use(
   routeMatcher,         // 1. find matching route → attaches req.matchedRoute
   rateLimiterMiddleware, // 2. check rate limits
-  authMiddleware,        // 3. validate JWT if required
+  // authMiddleware,        // 3. validate JWT if required
   proxyHandler,          // 4. forward to service
 );
 

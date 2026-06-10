@@ -11,6 +11,7 @@ const staticResolver: DiscoveryStrategy = async (serviceKey) => {
   const svc = services[serviceKey];
   if (!svc) throw new Error(`Unknown service: "${serviceKey}"`);
   if (!svc.staticUrl) throw new Error(`No staticUrl configured for "${serviceKey}". Set ${serviceKey.toUpperCase()}_SERVICE_URL in .env`);
+  console.log(`[ServiceResolver] Resolved "${serviceKey}" to ${svc.staticUrl} using static strategy`);
   return svc.staticUrl;
 };
 

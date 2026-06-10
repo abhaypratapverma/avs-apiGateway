@@ -24,10 +24,12 @@ export function routeMatcher(req: Request, res: Response, next: NextFunction): v
   const matchedRoute = routes.find(route => {
     const methodAllowed = route.methods.includes(req.method);
     const pathMatches = globToRegex(route.path).test(req.path);
+    console.log(`[RouteMatcher] Checking route ${route.path} against ${req.path} → methodAllowed: ${methodAllowed}, pathMatches: ${pathMatches}`);
     return methodAllowed && pathMatches;
   });
 
   if (!matchedRoute) {
+    console.log(`[RouteMatcher] No route found for ${req.path} with method ${req.method}`);
     res.status(404).json({ error: 'No route found for this path and method' });
     return;
   }

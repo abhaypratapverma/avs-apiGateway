@@ -40,6 +40,6 @@ export const routes: RouteDefinition[] = [
     service: 'monolithBase',
     stripPrefix: '/api/monolithBase',
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    auth: true,
+    auth: false,
   }
 ];

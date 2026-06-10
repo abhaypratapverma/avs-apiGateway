@@ -1,3 +1,5 @@
+import { envConfig } from "../env.js";
+
 export interface ServiceDefinition {
   name: string;
   registryKey: string;
@@ -5,7 +7,7 @@ export interface ServiceDefinition {
   healthPath: string;
   timeout: number;
 }
-
+console.log('Initializing services...monolith',process.env.MONOLITH_BASE_URL);
 export const services: Record<string, ServiceDefinition> = {
   auth: {
     name: 'Auth Service',
@@ -31,7 +33,7 @@ export const services: Record<string, ServiceDefinition> = {
   monolithBase: {
     name: 'Monolith Base',
     registryKey: 'services/monolith',
-    staticUrl: process.env.MONOLITH_BASE_URL,
+    staticUrl: envConfig.MONOLITH_BASE_URL,
     healthPath: '/health',
     timeout: 10000,         // monoliths are often slower
   },

@@ -35,6 +35,7 @@ export async function proxyHandler(req: Request, res: Response, next: NextFuncti
       // shadowing the outer Express `res` which has `headersSent`.
       error: (err, req, _proxyRes) => {
         console.error(`[Proxy Error] ${route.service}:`, err.message);
+        console.log(`[Proxy Error] ${route.service}:`, err.message);
         if (!res.headersSent) {
           res.status(502).json({
             error: 'Bad Gateway',
